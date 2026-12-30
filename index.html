@@ -3,24 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chinese New Year Lucky Draw</title>
+<title>金羊迎春 · Chinese New Year Lucky Draw</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--red:#8f1018;--red2:#c51e2b;--gold:#f5cf72;--gold2:#ffe8a6;--ink:#3d1012;--cream:#fff8e9;--muted:#866b58}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 15% 10%,#fff1c7 0 3px,transparent 4px),radial-gradient(circle at 85% 20%,#f6d889 0 2px,transparent 3px),linear-gradient(135deg,#5f090f,#9c111c 48%,#5d080e);background-size:80px 80px,110px 110px,auto;min-height:100vh}
-header{padding:24px 16px 18px;text-align:center;color:var(--gold2);position:relative;border-bottom:1px solid #e8bd5c66;background:linear-gradient(180deg,#50070cdd,#7b0b13cc)}
-.lantern{font-size:28px;letter-spacing:22px}.brand{font-family:Georgia,serif;font-size:clamp(27px,5vw,44px);font-weight:800;letter-spacing:1px;text-shadow:0 3px 0 #52060a,0 0 22px #f5c65b66}.subtitle{color:#ffe7ac;margin-top:7px}
-main{max-width:1080px;margin:24px auto;padding:0 14px 50px}.panel{background:linear-gradient(145deg,#fffdf5,#fff0d1);border:2px solid #d9ad54;border-radius:20px;padding:20px;box-shadow:0 16px 45px #35030866;margin-bottom:18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}.tab,button{border:1px solid #c18c35;border-radius:999px;padding:10px 16px;background:linear-gradient(#fff0bf,#e9bd62);color:#591016;font-weight:750;cursor:pointer}.tab.active,button.primary{background:linear-gradient(135deg,#a50e1b,#d52b32);color:#fff3ce;border-color:#f2cd75}.tab:disabled,button:disabled{opacity:.5;cursor:not-allowed}
-h2{margin:0 0 14px;color:#86121b}h3{color:#86121b;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}input,select{width:100%;padding:11px 12px;border:1px solid #d8b777;border-radius:10px;background:#fffdf8;color:#421216;font:inherit}label{font-size:13px;font-weight:700;color:#6d1a1c;display:block;margin:8px 0 5px}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#fff1c9;border:1px solid #e8c77d;margin:10px 0;color:#633b16}.error{background:#ffe5e5;border-color:#e6a2a2;color:#8c1018}.success{background:#e9f7e9;border-color:#a9d5a9;color:#245d2a}
-.wheel-wrap{display:grid;place-items:center;padding:10px}.wheel{width:min(76vw,360px);aspect-ratio:1;border-radius:50%;border:10px solid #e8bd5c;box-shadow:0 0 0 5px #8b1018,0 10px 25px #4d080b66;background:repeating-conic-gradient(#b51c28 0deg 30deg,#f2cb6d 30deg 60deg,#8f1018 60deg 90deg,#f7dfa0 90deg 120deg);display:grid;place-items:center;position:relative}.wheel:before{content:"福";width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff0b9,#d9a53e);border:5px solid #9c121b;color:#9c121b;font-size:43px;font-weight:900;box-shadow:0 3px 10px #3d0909}.pointer{font-size:32px;text-align:center;color:#8f1018;margin-bottom:-7px}.winner{font-size:clamp(22px,4vw,34px);font-weight:900;text-align:center;color:#9b111b;margin:12px 0}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:#fff5d9;border:1px solid #e5c477;border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:27px;color:#a20f1c}
-ul.clean{padding:0;list-style:none;margin:8px 0}li.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #edd9ae}li.item:last-child{border:0}.smallbtn{padding:6px 10px;font-size:12px}.foot{text-align:center;color:#ffe4a0;font-size:12px;margin-top:20px}
-@media(max-width:560px){.panel{padding:15px}.tab{padding:9px 12px;font-size:13px}.row>*{flex-basis:100%}}
+:root{
+  --red:#7d0c16;--red2:#a91420;--red3:#c92531;
+  --gold:#d7a943;--gold2:#f7df9a;--gold3:#fff1c5;
+  --ink:#451016;--cream:#fff9ed;--muted:#876d5b;
+  --line:#e7c879;--shadow:0 18px 48px #28030770;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 8% 13%,#f8d98735 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 23%,#ffe8a650 0 3px,transparent 4px),
+    radial-gradient(circle at 75% 82%,#f5c75b30 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 0%,#b8212b 0%,transparent 48%),
+    linear-gradient(145deg,#39050a 0%,#810d17 48%,#43060c 100%);
+  background-size:90px 90px,120px 120px,100px 100px,auto,auto;
+  background-attachment:fixed;
+}
+header{
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  padding:30px 18px 27px;color:var(--gold3);
+  border-bottom:2px solid #e7c36c;
+  background:
+    linear-gradient(180deg,#350408eF 0%,#710a13e8 70%,#8e1119d9 100%);
+  box-shadow:0 10px 35px #26030788;
+}
+header:before,header:after{
+  content:"";position:absolute;z-index:-1;top:-80px;width:230px;height:230px;
+  border:1px solid #f2d48a55;border-radius:50%;
+  box-shadow:0 0 0 15px #f2d48a0d,0 0 0 32px #f2d48a0a,0 0 55px #f2c45b22;
+}
+header:before{left:-90px}header:after{right:-90px}
+.header-decor{
+  display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,38px);
+  margin:0 auto 9px;color:#ffdf91;
+}
+.header-decor span{display:inline-block;filter:drop-shadow(0 3px 5px #210307);animation:float 3.5s ease-in-out infinite}
+.header-decor span:nth-child(2){font-size:clamp(42px,7vw,66px);animation-delay:.4s}
+.header-decor span:nth-child(odd){font-size:clamp(25px,4vw,38px)}
+.header-decor span:last-child{animation-delay:.8s}
+.brand{
+  font-family:Georgia,"Times New Roman",serif;font-size:clamp(35px,7vw,58px);
+  font-weight:900;letter-spacing:3px;line-height:1.15;color:#ffe7a6;
+  text-shadow:0 2px 0 #8c5418,0 4px 0 #4d080d,0 0 24px #ffd76a99;
+}
+.brand-en{
+  margin-top:8px;font-size:clamp(20px,4vw,32px);font-weight:850;
+  letter-spacing:1.2px;color:#fff6dc;text-shadow:0 2px 12px #240307;
+}
+.subtitle{margin-top:10px;color:#f8dfa2;font-weight:600;letter-spacing:.3px}
+.header-ribbon{
+  display:inline-block;margin-top:15px;padding:7px 20px;border:1px solid #f4d98f;
+  border-radius:999px;background:linear-gradient(100deg,#8a1119,#b51b25,#8a1119);
+  color:#ffedc0;font-size:13px;letter-spacing:1px;box-shadow:0 4px 15px #26030755;
+}
+main{max-width:1120px;margin:27px auto;padding:0 15px 48px}
+.panel{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#fffdf8 0%,#fff7e6 55%,#ffedc9 100%);
+  border:1px solid #d9ad54;border-radius:22px;padding:22px;
+  box-shadow:var(--shadow),inset 0 0 0 4px #fff9ed;
+  margin-bottom:20px;
+}
+.panel:after{
+  content:"";position:absolute;pointer-events:none;right:-35px;top:-38px;
+  width:125px;height:125px;border:1px solid #d9ad5440;border-radius:50%;
+  box-shadow:0 0 0 12px #d9ad5410,0 0 0 25px #d9ad540a;
+}
+h2{margin:0 0 14px;color:#86121b;font-size:clamp(20px,3vw,25px);font-weight:850}
+h2:before{content:"✦";color:#c18a2d;margin-right:9px}
+h3{color:#86121b;margin:0 0 10px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.tabs{
+  display:flex;gap:9px;flex-wrap:wrap;justify-content:center;
+  margin:0 0 20px;padding:11px;border:1px solid #e6c675;
+  border-radius:18px;background:#fff4d9eF;box-shadow:0 8px 22px #29030744;
+}
+.tab,button{
+  border:1px solid #c18c35;border-radius:999px;padding:11px 17px;
+  background:linear-gradient(145deg,#fff5d8,#e9bd62);color:#591016;
+  font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;
+  box-shadow:0 3px 9px #5c210f20;
+}
+.tab:hover,button:hover{transform:translateY(-2px);filter:brightness(1.03);box-shadow:0 7px 15px #5c210f35}
+.tab.active,button.primary{
+  background:linear-gradient(135deg,#850c17,#c5222e 58%,#a40f1d);
+  color:#fff2c9;border:1px solid #f1cf7b;box-shadow:0 5px 15px #790c1870,inset 0 1px #ffffff44;
+}
+.tab:disabled,button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+input,select{
+  width:100%;padding:12px 13px;border:1px solid #d8b777;border-radius:11px;
+  background:#fffdf8;color:#421216;font:inherit;outline:none;
+  box-shadow:inset 0 1px 3px #5b300d0d;
+}
+input:focus,select:focus{border-color:#b57d27;box-shadow:0 0 0 3px #e9c87555}
+label{font-size:13px;font-weight:750;color:#6d1a1c;display:block;margin:8px 0 5px}
+.hidden{display:none!important}
+.notice{padding:12px 14px;border-radius:12px;background:#fff1c9;border:1px solid #e8c77d;margin:10px 0;color:#633b16}
+.error{background:#ffe5e5;border-color:#e6a2a2;color:#8c1018}
+.success{background:#e9f7e9;border-color:#a9d5a9;color:#245d2a}
+#connectionPanel{border-top:4px solid #c59a43}
+#page-draw{text-align:center}
+#page-draw h2,#page-draw>p{text-align:center}
+.wheel-wrap{display:grid;place-items:center;padding:17px 10px 13px}
+.wheel{
+  width:min(76vw,370px);aspect-ratio:1;border-radius:50%;
+  border:11px solid #e7c16c;outline:4px solid #7d0c16;
+  box-shadow:0 0 0 9px #f8e8bd,0 13px 32px #4d080b99,inset 0 0 0 3px #fff0c5;
+  background:repeating-conic-gradient(#a91120 0deg 30deg,#f2cb6d 30deg 60deg,#8f1018 60deg 90deg,#f7dfa0 90deg 120deg);
+  display:grid;place-items:center;position:relative;transition:transform .12s linear;
+}
+.wheel:before{
+  content:"福";width:94px;height:94px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#fff5cf,#e7bd62 72%,#b67b26);
+  border:5px double #9c121b;color:#9c121b;font-size:43px;font-weight:950;
+  box-shadow:0 3px 12px #3d0909;
+}
+.pointer{font-size:35px;text-align:center;color:#f4d17b;margin-bottom:-8px;filter:drop-shadow(0 3px 2px #39070b)}
+.winner{
+  font-size:clamp(23px,4vw,36px);font-weight:950;text-align:center;color:#9b111b;
+  margin:13px 0 16px;text-shadow:0 1px 0 #f5d68a;
+}
+#drawBtn{min-width:220px;padding:13px 25px;font-size:16px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat{
+  background:linear-gradient(145deg,#fff9e8,#f5e0b0);border:1px solid #e5c477;
+  border-radius:16px;padding:17px;text-align:center;color:#6c2520;
+  box-shadow:0 5px 13px #5c210f12;
+}
+.stat b{display:block;font-size:30px;color:#a20f1c;margin-bottom:3px}
+ul.clean{padding:0;list-style:none;margin:8px 0}
+li.item{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  padding:12px 10px;border-bottom:1px solid #edd9ae;position:relative;z-index:1;
+}
+li.item:last-child{border:0}
+.smallbtn{padding:7px 12px;font-size:12px}
+.foot{text-align:center;color:#ffe4a0;font-size:13px;margin-top:24px;letter-spacing:.4px}
+.foot .fortune{display:block;font-size:25px;margin-bottom:7px;filter:drop-shadow(0 2px 4px #260307)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:600px){
+  header{padding:24px 12px 21px}
+  .header-decor{gap:10px}
+  .panel{padding:16px;border-radius:18px}
+  .tabs{gap:7px;padding:8px}
+  .tab{padding:9px 12px;font-size:13px}
+  .row>*{flex-basis:100%}
+  .wheel{width:min(72vw,330px)}
+  li.item{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="lantern">🏮 🧧 🏮</div><div class="brand">新年快乐</div><div class="brand" style="font-size:clamp(22px,4vw,34px)">Chinese New Year Lucky Draw</div><div class="subtitle">ขอให้เฮง ๆ รวย ๆ โชคดีตลอดปี ✨</div></header>
+<header>
+  <div class="header-decor" aria-hidden="true">
+    <span>🏮</span><span>🐐</span><span>🧧</span><span>🪙</span><span>🏮</span>
+  </div>
+  <div class="brand">金羊迎春 · 福满校园</div>
+  <div class="brand-en">Chinese New Year Lucky Draw</div>
+  <div class="subtitle">A Year of Luck &amp; Happiness</div>
+  <div class="header-ribbon">✨ ขอให้เฮง ๆ รวย ๆ โชคดีตลอดปี ✨</div>
+</header>
 <main>
 <section class="panel" id="connectionPanel">
  <h2>เชื่อมต่อกิจกรรม</h2>
@@ -58,7 +210,7 @@ ul.clean{padding:0;list-style:none;margin:8px 0}li.item{display:flex;justify-con
  <h2>ภาพรวมกิจกรรม</h2><div class="statgrid"><div class="stat"><b id="statPeople">0</b>ผู้เข้าร่วม</div><div class="stat"><b id="statGifts">0</b>รายการของขวัญ</div><div class="stat"><b id="statDraws">0</b>ครั้งที่จับรางวัล</div></div>
  <p class="muted" style="margin-top:14px">ข้อมูลนี้อ่านจากฐานข้อมูลกลางเดียวกัน</p>
 </section>
-<div class="foot">🧧 新年快乐 · ขอให้ทุกคนโชคดี 🧧</div>
+<div class="foot"><span class="fortune">🐐 🏮 🪙 🧧 ✨</span>金羊迎春 · 福满校园<br>ขอให้ทุกคนโชคดีตลอดปี</div>
 </main>
 <script>
 const SUPABASE_URL = "https://lqzwbqtecagvwtfyajue.supabase.co";
