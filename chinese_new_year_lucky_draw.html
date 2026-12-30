@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese New Year Lucky Draw</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--red:#8f1018;--red2:#c51e2b;--gold:#f5cf72;--gold2:#ffe8a6;--ink:#3d1012;--cream:#fff8e9;--muted:#866b58}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 15% 10%,#fff1c7 0 3px,transparent 4px),radial-gradient(circle at 85% 20%,#f6d889 0 2px,transparent 3px),linear-gradient(135deg,#5f090f,#9c111c 48%,#5d080e);background-size:80px 80px,110px 110px,auto;min-height:100vh}
+header{padding:24px 16px 18px;text-align:center;color:var(--gold2);position:relative;border-bottom:1px solid #e8bd5c66;background:linear-gradient(180deg,#50070cdd,#7b0b13cc)}
+.lantern{font-size:28px;letter-spacing:22px}.brand{font-family:Georgia,serif;font-size:clamp(27px,5vw,44px);font-weight:800;letter-spacing:1px;text-shadow:0 3px 0 #52060a,0 0 22px #f5c65b66}.subtitle{color:#ffe7ac;margin-top:7px}
+main{max-width:1080px;margin:24px auto;padding:0 14px 50px}.panel{background:linear-gradient(145deg,#fffdf5,#fff0d1);border:2px solid #d9ad54;border-radius:20px;padding:20px;box-shadow:0 16px 45px #35030866;margin-bottom:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}.tab,button{border:1px solid #c18c35;border-radius:999px;padding:10px 16px;background:linear-gradient(#fff0bf,#e9bd62);color:#591016;font-weight:750;cursor:pointer}.tab.active,button.primary{background:linear-gradient(135deg,#a50e1b,#d52b32);color:#fff3ce;border-color:#f2cd75}.tab:disabled,button:disabled{opacity:.5;cursor:not-allowed}
+h2{margin:0 0 14px;color:#86121b}h3{color:#86121b;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}input,select{width:100%;padding:11px 12px;border:1px solid #d8b777;border-radius:10px;background:#fffdf8;color:#421216;font:inherit}label{font-size:13px;font-weight:700;color:#6d1a1c;display:block;margin:8px 0 5px}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#fff1c9;border:1px solid #e8c77d;margin:10px 0;color:#633b16}.error{background:#ffe5e5;border-color:#e6a2a2;color:#8c1018}.success{background:#e9f7e9;border-color:#a9d5a9;color:#245d2a}
+.wheel-wrap{display:grid;place-items:center;padding:10px}.wheel{width:min(76vw,360px);aspect-ratio:1;border-radius:50%;border:10px solid #e8bd5c;box-shadow:0 0 0 5px #8b1018,0 10px 25px #4d080b66;background:repeating-conic-gradient(#b51c28 0deg 30deg,#f2cb6d 30deg 60deg,#8f1018 60deg 90deg,#f7dfa0 90deg 120deg);display:grid;place-items:center;position:relative}.wheel:before{content:"福";width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff0b9,#d9a53e);border:5px solid #9c121b;color:#9c121b;font-size:43px;font-weight:900;box-shadow:0 3px 10px #3d0909}.pointer{font-size:32px;text-align:center;color:#8f1018;margin-bottom:-7px}.winner{font-size:clamp(22px,4vw,34px);font-weight:900;text-align:center;color:#9b111b;margin:12px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:#fff5d9;border:1px solid #e5c477;border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:27px;color:#a20f1c}
+ul.clean{padding:0;list-style:none;margin:8px 0}li.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #edd9ae}li.item:last-child{border:0}.smallbtn{padding:6px 10px;font-size:12px}.foot{text-align:center;color:#ffe4a0;font-size:12px;margin-top:20px}
+@media(max-width:560px){.panel{padding:15px}.tab{padding:9px 12px;font-size:13px}.row>*{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="lantern">🏮 🧧 🏮</div><div class="brand">新年快乐</div><div class="brand" style="font-size:clamp(22px,4vw,34px)">Chinese New Year Lucky Draw</div><div class="subtitle">ขอให้เฮง ๆ รวย ๆ โชคดีตลอดปี ✨</div></header>
+<main>
+<section class="panel" id="connectionPanel">
+ <h2>เชื่อมต่อกิจกรรม</h2>
+ <div id="connectionStatus" class="notice">กำลังเชื่อมต่อฐานข้อมูล…</div>
+ <div id="loginArea">
+  <h3>เข้าสู่ระบบผู้ดูแล</h3>
+  <div class="row"><div><label>อีเมลผู้ดูแล</label><input id="email" type="email" autocomplete="username" placeholder="อีเมลที่ใช้สมัคร"></div><div><label>รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน"></div></div>
+  <div class="row" style="margin-top:12px"><button class="primary" id="loginBtn">เข้าสู่ระบบ Admin</button><button id="logoutBtn" class="hidden">ออกจากระบบ</button></div>
+  <p class="muted">ผู้เข้าชมสามารถดูข้อมูลได้โดยไม่ต้องเข้าสู่ระบบ ผู้ดูแลต้องใช้บัญชีที่ได้รับสิทธิ์ Admin ใน Supabase</p>
+ </div>
+ <div id="roleStatus" class="notice hidden"></div>
+</section>
+<nav class="tabs" id="tabs">
+ <button class="tab active" data-tab="draw">🎯 จับรางวัล</button><button class="tab" data-tab="people">👥 รายชื่อ</button><button class="tab" data-tab="gifts">🎁 ของขวัญ</button><button class="tab" data-tab="history">🏆 ประวัติ</button><button class="tab" data-tab="dashboard">📊 Dashboard</button>
+</nav>
+<section class="panel page" id="page-draw">
+ <h2>วงล้อนำโชค</h2><p class="muted">ผู้ดูแลเท่านั้นที่กดสุ่มได้ ผลรางวัลจะถูกบันทึกไว้ให้ทุกคนเห็น</p>
+ <div class="wheel-wrap"><div class="pointer">▼</div><div class="wheel" id="wheel"></div></div>
+ <div class="winner" id="winner">ขอให้โชคดีเฮง ๆ!</div>
+ <div style="text-align:center"><button class="primary" id="drawBtn" disabled>หมุนวงล้อจับรางวัล</button></div>
+ <div id="drawMessage" class="notice">รอผู้ดูแลเข้าสู่ระบบเพื่อเริ่มจับรางวัล</div>
+</section>
+<section class="panel page hidden" id="page-people">
+ <h2>รายชื่อผู้เข้าร่วม</h2><div id="peopleAdmin" class="hidden"><div class="row"><input id="personName" placeholder="ชื่อผู้เข้าร่วม"><button class="primary" id="addPerson">เพิ่มรายชื่อ</button></div><p class="muted">เพิ่มทีละชื่อ หากต้องการนำเข้ารายชื่อจำนวนมาก สามารถเพิ่มฟังก์ชันนำเข้า Excel ในรุ่นถัดไปได้</p></div>
+ <ul class="clean" id="peopleList"><li class="item muted">กำลังโหลด…</li></ul>
+</section>
+<section class="panel page hidden" id="page-gifts">
+ <h2>รายการของขวัญ</h2><div id="giftAdmin" class="hidden"><div class="row"><input id="giftName" placeholder="ชื่อของขวัญ"><input id="giftQty" type="number" min="1" value="1" style="max-width:110px"><button class="primary" id="addGift">เพิ่มของขวัญ</button></div></div>
+ <ul class="clean" id="giftList"><li class="item muted">กำลังโหลด…</li></ul>
+</section>
+<section class="panel page hidden" id="page-history">
+ <h2>ประวัติการจับรางวัล</h2><ul class="clean" id="historyList"><li class="item muted">ยังไม่มีประวัติ</li></ul>
+</section>
+<section class="panel page hidden" id="page-dashboard">
+ <h2>ภาพรวมกิจกรรม</h2><div class="statgrid"><div class="stat"><b id="statPeople">0</b>ผู้เข้าร่วม</div><div class="stat"><b id="statGifts">0</b>รายการของขวัญ</div><div class="stat"><b id="statDraws">0</b>ครั้งที่จับรางวัล</div></div>
+ <p class="muted" style="margin-top:14px">ข้อมูลนี้อ่านจากฐานข้อมูลกลางเดียวกัน</p>
+</section>
+<div class="foot">🧧 新年快乐 · ขอให้ทุกคนโชคดี 🧧</div>
+</main>
+<script>
+const SUPABASE_URL = "https://lqzwbqtecagvwtfyajue.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_CYYkWeWYYPciobg_NnOk1Q_HO7FHSaR";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let isAdmin=false, people=[], gifts=[], draws=[], busy=false;
+const $=id=>document.getElementById(id);
+function msg(text,kind="notice",where="connectionStatus"){const el=$(where);el.className=kind;el.textContent=text}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setRole(admin,user){isAdmin=admin;$("loginBtn").classList.toggle("hidden",!!user);$("logoutBtn").classList.toggle("hidden",!user);$("roleStatus").classList.remove("hidden");$("roleStatus").textContent=user?(admin?"เข้าสู่ระบบในฐานะผู้ดูแลระบบแล้ว":"เข้าสู่ระบบแล้ว แต่บัญชีนี้ยังไม่ได้รับสิทธิ์ Admin"):"กำลังใช้งานในโหมดผู้เข้าชม";$("peopleAdmin").classList.toggle("hidden",!admin);$("giftAdmin").classList.toggle("hidden",!admin);$("drawBtn").disabled=!admin||busy}
+async function checkSession(){const {data:{session}}=await db.auth.getSession();if(!session){setRole(false,null);return}const {data,error}=await db.rpc("is_admin");if(error){setRole(false,session.user);msg("ตรวจสอบสิทธิ์ Admin ไม่สำเร็จ: "+error.message,"error");return}setRole(data===true,session.user)}
+async function loadAll(){const [p,g,d]=await Promise.all([db.from("participants").select("*").order("created_at"),db.from("gifts").select("*").order("created_at"),db.from("draws").select("*, participants(name), gifts(name)").order("created_at",{ascending:false})]);if(p.error||g.error||d.error){msg("โหลดข้อมูลไม่สำเร็จ: "+(p.error||g.error||d.error).message,"error");return}people=p.data||[];gifts=g.data||[];draws=d.data||[];render()}
+function render(){
+ $("peopleList").innerHTML=people.length?people.map(x=>`<li class="item"><span>${escapeHtml(x.name)}</span>${isAdmin?`<button class="smallbtn" onclick="deletePerson('${x.id}')">ลบ</button>`:""}</li>`).join(""):'<li class="item muted">ยังไม่มีรายชื่อผู้เข้าร่วม</li>';
+ $("giftList").innerHTML=gifts.length?gifts.map(x=>`<li class="item"><span>${escapeHtml(x.name)} <span class="muted">× ${x.quantity}</span></span>${isAdmin?`<button class="smallbtn" onclick="deleteGift('${x.id}')">ลบ</button>`:""}</li>`).join(""):'<li class="item muted">ยังไม่มีของขวัญ</li>';
+ $("historyList").innerHTML=draws.length?draws.map(x=>`<li class="item"><span>🏆 ${escapeHtml(x.participants?.name||"ไม่พบชื่อ")} <span class="muted">ได้รับ ${escapeHtml(x.gifts?.name||"ของขวัญ")}</span></span><span class="muted">${new Date(x.created_at).toLocaleString("th-TH")}</span></li>`).join(""):'<li class="item muted">ยังไม่มีประวัติการจับรางวัล</li>';
+ $("statPeople").textContent=people.length;$("statGifts").textContent=gifts.reduce((n,x)=>n+Number(x.quantity||0),0);$("statDraws").textContent=draws.length;
+ $("drawBtn").disabled=!isAdmin||busy||!people.length||!gifts.some(g=>g.quantity>0);
+}
+async function login(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg("กรุณากรอกอีเมลและรหัสผ่าน","error");return}const {error}=await db.auth.signInWithPassword({email,password});if(error){msg("เข้าสู่ระบบไม่สำเร็จ: "+error.message,"error");return}await checkSession();await loadAll();msg(isAdmin?"เข้าสู่ระบบ Admin สำเร็จ":"เข้าสู่ระบบแล้ว แต่ยังไม่มีสิทธิ์ Admin",isAdmin?"success":"error")}
+async function addPerson(){if(!isAdmin)return;const name=$("personName").value.trim();if(!name)return;const {error}=await db.from("participants").insert({name});if(error){msg(error.message,"error","drawMessage");return}$("personName").value="";await loadAll()}
+async function addGift(){if(!isAdmin)return;const name=$("giftName").value.trim(),quantity=Math.max(1,Number($("giftQty").value)||1);if(!name)return;const {error}=await db.from("gifts").insert({name,quantity});if(error){msg(error.message,"error","drawMessage");return}$("giftName").value="";$("giftQty").value=1;await loadAll()}
+async function deletePerson(id){if(!isAdmin||!confirm("ลบรายชื่อนี้ใช่หรือไม่?"))return;const {error}=await db.from("participants").delete().eq("id",id);if(error)alert(error.message);await loadAll()}
+async function deleteGift(id){if(!isAdmin||!confirm("ลบของขวัญนี้ใช่หรือไม่?"))return;const {error}=await db.from("gifts").delete().eq("id",id);if(error)alert(error.message);await loadAll()}
+async function doDraw(){
+ if(!isAdmin||busy)return;const eligiblePeople=people.filter(p=>!draws.some(d=>d.participant_id===p.id));const eligibleGifts=gifts.filter(g=>Number(g.quantity)>0);
+ if(!eligiblePeople.length){msg("ไม่มีรายชื่อที่ยังไม่ถูกรางวัลแล้ว","notice","drawMessage");return}if(!eligibleGifts.length){msg("ไม่มีของขวัญคงเหลือ","notice","drawMessage");return}
+ busy=true;$("drawBtn").disabled=true;$("winner").textContent="กำลังหมุนวงล้อ…";let ticks=0;const timer=setInterval(()=>{$("wheel").style.transform=`rotate(${ticks+=34}deg)`},60);
+ await new Promise(r=>setTimeout(r,2400));clearInterval(timer);
+ const person=eligiblePeople[Math.floor(Math.random()*eligiblePeople.length)],gift=eligibleGifts[Math.floor(Math.random()*eligibleGifts.length)];
+ const {error}=await db.from("draws").insert({participant_id:person.id,gift_id:gift.id});
+ if(error){msg("บันทึกผลไม่สำเร็จ: "+error.message,"error","drawMessage")}else{$("winner").textContent=`🎊 ${person.name} 🎊`;msg(`ยินดีด้วย! ${person.name} ได้รับ ${gift.name}`,"success","drawMessage");const {error:ge}=await db.from("gifts").update({quantity:Number(gift.quantity)-1}).eq("id",gift.id);if(ge)msg("บันทึกผู้ชนะแล้ว แต่ปรับจำนวนของขวัญไม่สำเร็จ: "+ge.message,"error","drawMessage")}
+ busy=false;await loadAll();$("drawBtn").disabled=!isAdmin;
+}
+$("loginBtn").addEventListener("click",login);$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();await checkSession();msg("ออกจากระบบแล้ว")});$("addPerson").addEventListener("click",addPerson);$("addGift").addEventListener("click",addGift);$("drawBtn").addEventListener("click",doDraw);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!=="page-"+b.dataset.tab))}));
+db.auth.onAuthStateChange(()=>setTimeout(checkSession,0));
+async function start(){try{await checkSession();await loadAll();msg("เชื่อมต่อฐานข้อมูลแล้ว","success");["participants","gifts","draws"].forEach(table=>db.channel("live-"+table).on("postgres_changes",{event:"*",schema:"public",table},()=>loadAll()).subscribe())}catch(e){msg("เกิดข้อผิดพลาด: "+e.message,"error")}}
+start();
+</script>
+</body>
+</html>
